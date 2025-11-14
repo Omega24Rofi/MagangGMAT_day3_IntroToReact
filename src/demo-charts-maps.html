@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo Chart.js & Leaflet - Vanilla HTML</title>
+
+    <!-- Chart.js dari CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- Leaflet CSS -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #f5f5f5;
+      }
+
+      h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 30px;
+      }
+
+      .container {
+        background-color: white;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      h2 {
+        color: #0066cc;
+        border-bottom: 2px solid #0066cc;
+        padding-bottom: 10px;
+        margin-bottom: 15px;
+      }
+
+      .chart-container {
+        position: relative;
+        height: 400px;
+        margin: 20px 0;
+      }
+
+      #map {
+        height: 400px;
+        border-radius: 8px;
+        margin: 20px 0;
+      }
+
+      .button-group {
+        margin: 15px 0;
+        text-align: center;
+      }
+
+      button {
+        background-color: #0066cc;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        margin: 5px;
+        cursor: pointer;
+        border-radius: 4px;
+        font-size: 14px;
+      }
+
+      button:hover {
+        background-color: #0052a3;
+      }
+
+      .info-box {
+        background-color: #e8f4f8;
+        padding: 15px;
+        border-left: 4px solid #0066cc;
+        border-radius: 4px;
+        margin: 15px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>📊🗺️ Demo Chart.js & Leaflet - Vanilla JavaScript</h1>
+
+    <div class="info-box">
+      <strong>ℹ️ Info:</strong> File ini menggunakan vanilla JavaScript (tanpa
+      React) dengan Chart.js dan Leaflet yang dimuat dari CDN. Cocok untuk
+      pemula yang ingin langsung mencoba tanpa setup Node.js atau build tools.
+    </div>
+
+    <!-- ========== CHART.JS DEMOS ========== -->
+
+    <div class="container">
+      <h2>📈 Chart.js - Line Chart</h2>
+      <p>Grafik garis menampilkan trend penjualan per bulan</p>
+      <div class="chart-container">
+        <canvas id="lineChart"></canvas>
+      </div>
+    </div>
+
+    <div class="container">
+      <h2>📊 Chart.js - Bar Chart</h2>
+      <p>Grafik batang menampilkan jumlah pengunjung per hari</p>
+      <div class="chart-container">
+        <canvas id="barChart"></canvas>
+      </div>
+    </div>
+
+    <div class="container">
+      <h2>🥧 Chart.js - Pie Chart</h2>
+      <p>Grafik lingkaran menampilkan distribusi penggunaan device</p>
+      <div class="chart-container" style="height: 300px">
+        <canvas id="pieChart"></canvas>
+      </div>
+    </div>
+
+    <div class="container">
+      <h2>🔄 Chart.js - Dynamic Chart (Interaktif)</h2>
+      <p>Klik tombol untuk mengubah data chart secara dinamis</p>
+
+      <div class="button-group">
+        <button onclick="randomizeChartData()">🎲 Randomize Data</button>
+        <button onclick="addChartData()">➕ Tambah Data</button>
+        <button onclick="removeChartData()">➖ Hapus Data</button>
+      </div>
+
+      <div class="chart-container">
+        <canvas id="dynamicChart"></canvas>
+      </div>
+    </div>
+
+    <!-- ========== LEAFLET DEMOS ========== -->
+
+    <div class="container">
+      <h2>🗺️ Leaflet - Peta Interaktif Jakarta</h2>
+      <p>
+        Peta dengan multiple markers di berbagai lokasi di Jakarta. Klik marker
+        untuk info.
+      </p>
+      <div id="map"></div>
+    </div>
+
+    <div class="container">
+      <h2>📍 Leaflet - Interaktif</h2>
+      <p>Klik tombol untuk berbagai interaksi dengan peta</p>
+
+      <div class="button-group">
+        <button onclick="flyToMonas()">🏛️ Terbang ke Monas</button>
+        <button onclick="flyToKotaTua()">🏰 Terbang ke Kota Tua</button>
+        <button onclick="addRandomMarker()">📍 Tambah Marker Random</button>
+        <button onclick="clearMarkers()">🗑️ Hapus Semua Marker</button>
+      </div>
+
+      <div class="info-box">
+        <strong>💡 Tips:</strong> Anda juga bisa klik langsung di peta untuk
+        menambahkan marker!
+      </div>
+    </div>
+
+    <script>
+      // ==========================================
+      // CHART.JS - LINE CHART
+      // ==========================================
+
+      // Ambil context dari canvas element
+      const lineCtx = document.getElementById("lineChart").getContext("2d");
+
+      // Buat chart baru
+      const lineChart = new Chart(lineCtx, {
+        type: "line", // Tipe chart: line
+        data: {
+          labels: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun"], // Label sumbu X
+          datasets: [
+            {
+              label: "Penjualan 2024",
+              data: [12, 19, 3, 5, 2, 3], // Data untuk setiap bulan
+              borderColor: "rgb(75, 192, 192)", // Warna garis
+              backgroundColor: "rgba(75, 192, 192, 0.2)", // Warna area
+              tension: 0.4, // Smoothness garis
+              fill: true,
+            },
+          ],
+        },
+        options: {
+          responsive: true, // Responsif terhadap ukuran container
+          maintainAspectRatio: false, // Tidak mempertahankan aspect ratio
+          plugins: {
+            title: {
+              display: true,
+              text: "Penjualan Bulanan 2024",
+            },
+          },
+          scales: {
+            y: {
+              beginAtZero: true, // Mulai dari 0
+            },
+          },
+        },
+      });
+
+      // ==========================================
+      // CHART.JS - BAR CHART
+      // ==========================================
+
+      const barCtx = document.getElementById("barChart").getContext("2d");
+
+      const barChart = new Chart(barCtx, {
+        type: "bar", // Tipe chart: bar
+        data: {
+          labels: [
+            "Senin",
+            "Selasa",
+            "Rabu",
+            "Kamis",
+            "Jumat",
+            "Sabtu",
+            "Minggu",
+          ],
+          datasets: [
+            {
+              label: "Pengunjung",
+              data: [65, 59, 80, 81, 56, 55, 40],
+              backgroundColor: [
+                "rgba(255, 99, 132, 0.7)",
+                "rgba(54, 162, 235, 0.7)",
+                "rgba(255, 206, 86, 0.7)",
+                "rgba(75, 192, 192, 0.7)",
+                "rgba(153, 102, 255, 0.7)",
+                "rgba(255, 159, 64, 0.7)",
+                "rgba(199, 199, 199, 0.7)",
+              ],
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            title: {
+              display: true,
+              text: "Jumlah Pengunjung per Hari",
+            },
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+            },
+          },
+        },
+      });
+
+      // ==========================================
+      // CHART.JS - PIE CHART
+      // ==========================================
+
+      const pieCtx = document.getElementById("pieChart").getContext("2d");
+
+      const pieChart = new Chart(pieCtx, {
+        type: "pie", // Tipe chart: pie
+        data: {
+          labels: ["Desktop", "Mobile", "Tablet"],
+          datasets: [
+            {
+              label: "Penggunaan Device",
+              data: [55, 35, 10],
+              backgroundColor: [
+                "rgba(54, 162, 235, 0.7)",
+                "rgba(255, 99, 132, 0.7)",
+                "rgba(255, 206, 86, 0.7)",
+              ],
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            title: {
+              display: true,
+              text: "Distribusi Penggunaan Device",
+            },
+          },
+        },
+      });
+
+      // ==========================================
+      // CHART.JS - DYNAMIC CHART
+      // ==========================================
+
+      const dynamicCtx = document
+        .getElementById("dynamicChart")
+        .getContext("2d");
+
+      // Data awal
+      let dynamicData = {
+        labels: ["A", "B", "C", "D", "E"],
+        datasets: [
+          {
+            label: "Data Dinamis",
+            data: [12, 19, 3, 5, 2],
+            backgroundColor: "rgba(75, 192, 192, 0.7)",
+            borderColor: "rgba(75, 192, 192, 1)",
+            borderWidth: 2,
+          },
+        ],
+      };
+
+      const dynamicChart = new Chart(dynamicCtx, {
+        type: "bar",
+        data: dynamicData,
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            title: {
+              display: true,
+              text: "Chart Interaktif - Data Bisa Diubah",
+            },
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+            },
+          },
+        },
+      });
+
+      // Function untuk randomize data
+      function randomizeChartData() {
+        // Generate random data baru
+        dynamicChart.data.datasets[0].data =
+          dynamicChart.data.datasets[0].data.map(() => {
+            return Math.floor(Math.random() * 100);
+          });
+        // Update chart (re-render dengan animasi)
+        dynamicChart.update();
+      }
+
+      // Function untuk tambah data
+      function addChartData() {
+        const newLabel = String.fromCharCode(
+          65 + dynamicChart.data.labels.length
+        ); // A, B, C, ...
+        const newValue = Math.floor(Math.random() * 100);
+
+        dynamicChart.data.labels.push(newLabel);
+        dynamicChart.data.datasets[0].data.push(newValue);
+        dynamicChart.update();
+      }
+
+      // Function untuk hapus data
+      function removeChartData() {
+        if (dynamicChart.data.labels.length > 1) {
+          dynamicChart.data.labels.pop(); // Hapus label terakhir
+          dynamicChart.data.datasets[0].data.pop(); // Hapus data terakhir
+          dynamicChart.update();
+        } else {
+          alert("Minimal harus ada 1 data!");
+        }
+      }
+
+      // ==========================================
+      // LEAFLET - PETA INTERAKTIF
+      // ==========================================
+
+      // Inisialisasi peta
+      // Parameter: 'map' adalah id div, [-6.2088, 106.8456] adalah koordinat Jakarta, 12 adalah zoom level
+      const map = L.map("map").setView([-6.2088, 106.8456], 12);
+
+      // Tambahkan tile layer dari OpenStreetMap
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "© OpenStreetMap contributors",
+        maxZoom: 19,
+      }).addTo(map);
+
+      // Data lokasi-lokasi menarik di Jakarta
+      const locations = [
+        {
+          name: "Monas",
+          lat: -6.1754,
+          lng: 106.8272,
+          desc: "Monumen Nasional",
+        },
+        {
+          name: "Kota Tua",
+          lat: -6.135,
+          lng: 106.8133,
+          desc: "Old Town Jakarta",
+        },
+        {
+          name: "Ancol",
+          lat: -6.1226,
+          lng: 106.8421,
+          desc: "Taman Impian Jaya Ancol",
+        },
+        {
+          name: "Grand Indonesia",
+          lat: -6.1951,
+          lng: 106.823,
+          desc: "Shopping Mall",
+        },
+        {
+          name: "Taman Mini",
+          lat: -6.3025,
+          lng: 106.8951,
+          desc: "Taman Mini Indonesia Indah",
+        },
+      ];
+
+      // Array untuk menyimpan marker yang ditambahkan
+      let markers = [];
+
+      // Loop untuk menambahkan marker untuk setiap lokasi
+      locations.forEach((loc) => {
+        // Buat marker
+        const marker = L.marker([loc.lat, loc.lng]).addTo(map);
+
+        // Tambahkan popup
+        marker.bindPopup(`
+                <div style="text-align: center;">
+                    <h3 style="margin: 5px 0;">${loc.name}</h3>
+                    <p style="margin: 5px 0;">${loc.desc}</p>
+                    <small>Lat: ${loc.lat}, Lng: ${loc.lng}</small>
+                </div>
+            `);
+
+        // Simpan ke array
+        markers.push(marker);
+      });
+
+      // Tambahkan circle di Jakarta
+      L.circle([-6.2088, 106.8456], {
+        color: "blue",
+        fillColor: "#30f",
+        fillOpacity: 0.2,
+        radius: 3000, // radius dalam meter
+      })
+        .addTo(map)
+        .bindPopup("Area Pusat Jakarta (radius 3km)");
+
+      // ==========================================
+      // FUNGSI-FUNGSI INTERAKTIF UNTUK PETA
+      // ==========================================
+
+      // Function untuk terbang ke Monas dengan animasi
+      function flyToMonas() {
+        map.flyTo([-6.1754, 106.8272], 15, {
+          duration: 2, // durasi animasi dalam detik
+        });
+      }
+
+      // Function untuk terbang ke Kota Tua
+      function flyToKotaTua() {
+        map.flyTo([-6.135, 106.8133], 15, {
+          duration: 2,
+        });
+      }
+
+      // Function untuk menambah marker random
+      function addRandomMarker() {
+        // Generate koordinat random di sekitar Jakarta
+        const lat = -6.2088 + (Math.random() - 0.5) * 0.2;
+        const lng = 106.8456 + (Math.random() - 0.5) * 0.2;
+
+        // Buat marker baru
+        const marker = L.marker([lat, lng]).addTo(map);
+        marker
+          .bindPopup(
+            `
+                <b>Marker Random</b><br>
+                Lat: ${lat.toFixed(4)}<br>
+                Lng: ${lng.toFixed(4)}
+            `
+          )
+          .openPopup();
+
+        // Simpan ke array
+        markers.push(marker);
+
+        // Pindahkan view ke marker baru
+        map.setView([lat, lng], 14);
+      }
+
+      // Function untuk hapus semua marker yang ditambahkan
+      function clearMarkers() {
+        // Hapus semua marker kecuali 5 marker pertama (lokasi default)
+        if (markers.length > 5) {
+          for (let i = markers.length - 1; i >= 5; i--) {
+            map.removeLayer(markers[i]);
+            markers.pop();
+          }
+          alert("Marker random telah dihapus!");
+        } else {
+          alert("Tidak ada marker random untuk dihapus!");
+        }
+      }
+
+      // Event listener untuk klik di peta
+      map.on("click", function (e) {
+        // e.latlng berisi koordinat yang diklik
+        const { lat, lng } = e.latlng;
+
+        // Tambahkan marker di posisi klik
+        const marker = L.marker([lat, lng]).addTo(map);
+        marker
+          .bindPopup(
+            `
+                <div style="text-align: center;">
+                    <b>Marker Baru</b><br>
+                    <small>Klik di peta untuk tambah marker</small><br>
+                    Lat: ${lat.toFixed(4)}<br>
+                    Lng: ${lng.toFixed(4)}
+                </div>
+            `
+          )
+          .openPopup();
+
+        // Simpan ke array
+        markers.push(marker);
+      });
+
+      // ==========================================
+      // LOG INFO KE CONSOLE
+      // ==========================================
+
+      console.log("✅ Chart.js dan Leaflet berhasil dimuat!");
+      console.log("📊 Total chart:", 4);
+      console.log("🗺️ Total marker awal:", locations.length);
+      console.log("💡 Tip: Buka console untuk melihat log interaksi");
+    </script>
+
+    <div class="container" style="margin-top: 40px">
+      <h2>📚 Tentang Demo Ini</h2>
+      <p>
+        File ini mendemonstrasikan penggunaan <strong>Chart.js</strong> dan
+        <strong>Leaflet</strong> dengan vanilla JavaScript (tanpa framework).
+      </p>
+
+      <h3>Cara Kerja:</h3>
+      <ul style="line-height: 1.8">
+        <li>Chart.js dan Leaflet dimuat dari CDN (Content Delivery Network)</li>
+        <li>Tidak perlu npm install atau build tools</li>
+        <li>Langsung bisa dibuka di browser</li>
+        <li>Cocok untuk prototype atau pembelajaran cepat</li>
+      </ul>
+
+      <h3>Untuk Production:</h3>
+      <ul style="line-height: 1.8">
+        <li>Gunakan npm install untuk dependency management</li>
+        <li>Gunakan build tools (Vite, Webpack) untuk optimasi</li>
+        <li>Gunakan framework (React, Vue) untuk aplikasi kompleks</li>
+        <li>Lihat file .jsx untuk contoh dengan React</li>
+      </ul>
+    </div>
+  </body>
+</html>

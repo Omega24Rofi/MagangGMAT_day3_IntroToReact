@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo Dasar JavaScript</title>
+    <style>
+      /* CSS untuk styling halaman */
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #f5f5f5;
+      }
+
+      .container {
+        background-color: white;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        color: #333;
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      h2 {
+        color: #0066cc;
+        border-bottom: 2px solid #0066cc;
+        padding-bottom: 10px;
+      }
+
+      .demo-box {
+        background-color: #f9f9f9;
+        padding: 15px;
+        margin: 10px 0;
+        border-left: 4px solid #0066cc;
+        border-radius: 4px;
+      }
+
+      button {
+        background-color: #0066cc;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        margin: 5px;
+        cursor: pointer;
+        border-radius: 4px;
+        font-size: 14px;
+      }
+
+      button:hover {
+        background-color: #0052a3;
+      }
+
+      input[type="text"],
+      input[type="number"] {
+        padding: 8px;
+        margin: 5px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+      }
+
+      .output {
+        background-color: #e8f4f8;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 4px;
+        font-family: monospace;
+      }
+
+      .list-item {
+        padding: 8px;
+        margin: 5px 0;
+        background-color: #fff;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .completed {
+        text-decoration: line-through;
+        opacity: 0.6;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🚀 Demo Pembelajaran JavaScript Interaktif</h1>
+
+    <!-- ===== DEMO 1: VARIABEL DAN OPERATOR ===== -->
+    <div class="container">
+      <h2>1. Variabel dan Operator Aritmatika</h2>
+      <div class="demo-box">
+        <label>Angka 1:</label>
+        <input type="number" id="num1" value="10" />
+
+        <label>Angka 2:</label>
+        <input type="number" id="num2" value="5" />
+
+        <br /><br />
+
+        <button onclick="tambah()">Tambah (+)</button>
+        <button onclick="kurang()">Kurang (-)</button>
+        <button onclick="kali()">Kali (×)</button>
+        <button onclick="bagi()">Bagi (÷)</button>
+
+        <div class="output" id="output1">Hasil akan muncul di sini...</div>
+      </div>
+    </div>
+
+    <!-- ===== DEMO 2: KONDISI IF-ELSE ===== -->
+    <div class="container">
+      <h2>2. Kondisi If-Else - Cek Nilai</h2>
+      <div class="demo-box">
+        <label>Masukkan Nilai (0-100):</label>
+        <input type="number" id="nilai" min="0" max="100" value="85" />
+        <button onclick="cekNilai()">Cek Grade</button>
+
+        <div class="output" id="output2">Grade akan muncul di sini...</div>
+      </div>
+    </div>
+
+    <!-- ===== DEMO 3: PERULANGAN ===== -->
+    <div class="container">
+      <h2>3. Perulangan - Tabel Perkalian</h2>
+      <div class="demo-box">
+        <label>Pilih angka:</label>
+        <input type="number" id="angkaPerkalian" min="1" max="10" value="5" />
+        <button onclick="buatTabelPerkalian()">Buat Tabel</button>
+
+        <div class="output" id="output3">
+          Tabel perkalian akan muncul di sini...
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DEMO 4: ARRAY ===== -->
+    <div class="container">
+      <h2>4. Array - Daftar Buah</h2>
+      <div class="demo-box">
+        <input type="text" id="buahBaru" placeholder="Nama buah..." />
+        <button onclick="tambahBuah()">Tambah Buah</button>
+        <button onclick="hapusBuahTerakhir()">Hapus Terakhir</button>
+        <button onclick="urutkanBuah()">Urutkan A-Z</button>
+
+        <div class="output" id="output4">
+          <strong>Daftar Buah:</strong>
+          <div id="daftarBuah"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DEMO 5: OBJECT ===== -->
+    <div class="container">
+      <h2>5. Object - Data Mahasiswa</h2>
+      <div class="demo-box">
+        <input type="text" id="namaMhs" placeholder="Nama" />
+        <input type="text" id="nimMhs" placeholder="NIM" />
+        <input type="number" id="nilaiMhs" placeholder="Nilai" />
+        <button onclick="tambahMahasiswa()">Tambah Mahasiswa</button>
+
+        <div class="output" id="output5">
+          <strong>Daftar Mahasiswa:</strong>
+          <div id="daftarMahasiswa"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DEMO 6: FUNCTION ===== -->
+    <div class="container">
+      <h2>6. Function - Kalkulator Luas</h2>
+      <div class="demo-box">
+        <h4>Luas Persegi Panjang</h4>
+        <label>Panjang:</label>
+        <input type="number" id="panjang" value="10" />
+        <label>Lebar:</label>
+        <input type="number" id="lebar" value="5" />
+        <button onclick="hitungLuasPersegiPanjang()">Hitung Luas</button>
+
+        <h4>Luas Lingkaran</h4>
+        <label>Jari-jari:</label>
+        <input type="number" id="jariJari" value="7" />
+        <button onclick="hitungLuasLingkaran()">Hitung Luas</button>
+
+        <div class="output" id="output6">
+          Hasil perhitungan akan muncul di sini...
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DEMO 7: TODO LIST ===== -->
+    <div class="container">
+      <h2>7. Aplikasi Todo List Sederhana</h2>
+      <div class="demo-box">
+        <input
+          type="text"
+          id="todoInput"
+          placeholder="Apa yang ingin dikerjakan?"
+        />
+        <button onclick="tambahTodo()">Tambah Todo</button>
+
+        <div class="output">
+          <strong>Daftar Todo:</strong>
+          <div id="todoList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DEMO 8: EVENT HANDLING ===== -->
+    <div class="container">
+      <h2>8. Event Handling - Interaksi Mouse</h2>
+      <div class="demo-box">
+        <div
+          id="boxHover"
+          style="
+            width: 200px;
+            height: 100px;
+            background-color: #0066cc;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px 0;
+          "
+          onmouseover="ubahWarna(this, '#ff6600')"
+          onmouseout="ubahWarna(this, '#0066cc')"
+          onclick="tampilkanPesan()"
+        >
+          Hover & Klik Saya!
+        </div>
+
+        <div class="output" id="output8">Interaksi dengan box di atas...</div>
+      </div>
+    </div>
+
+    <!-- ===== JAVASCRIPT CODE ===== -->
+    <script>
+      // ========================================
+      // SCRIPT UNTUK DEMO 1: OPERATOR
+      // ========================================
+
+      function tambah() {
+        // Ambil nilai dari input, parseInt mengubah string ke number
+        const a = parseInt(document.getElementById("num1").value);
+        const b = parseInt(document.getElementById("num2").value);
+        const hasil = a + b;
+
+        // Tampilkan hasil ke div output
+        document.getElementById(
+          "output1"
+        ).innerHTML = `${a} + ${b} = <strong>${hasil}</strong>`;
+      }
+
+      function kurang() {
+        const a = parseInt(document.getElementById("num1").value);
+        const b = parseInt(document.getElementById("num2").value);
+        const hasil = a - b;
+        document.getElementById(
+          "output1"
+        ).innerHTML = `${a} - ${b} = <strong>${hasil}</strong>`;
+      }
+
+      function kali() {
+        const a = parseInt(document.getElementById("num1").value);
+        const b = parseInt(document.getElementById("num2").value);
+        const hasil = a * b;
+        document.getElementById(
+          "output1"
+        ).innerHTML = `${a} × ${b} = <strong>${hasil}</strong>`;
+      }
+
+      function bagi() {
+        const a = parseInt(document.getElementById("num1").value);
+        const b = parseInt(document.getElementById("num2").value);
+
+        // Cek pembagian dengan 0
+        if (b === 0) {
+          document.getElementById("output1").innerHTML =
+            '<strong style="color: red;">Error: Tidak bisa bagi dengan 0!</strong>';
+          return;
+        }
+
+        const hasil = a / b;
+        document.getElementById(
+          "output1"
+        ).innerHTML = `${a} ÷ ${b} = <strong>${hasil.toFixed(2)}</strong>`;
+      }
+
+      // ========================================
+      // SCRIPT UNTUK DEMO 2: KONDISI
+      // ========================================
+
+      function cekNilai() {
+        const nilai = parseInt(document.getElementById("nilai").value);
+        let grade, keterangan, warna;
+
+        // If-else untuk menentukan grade
+        if (nilai >= 90) {
+          grade = "A";
+          keterangan = "Sangat Baik";
+          warna = "green";
+        } else if (nilai >= 80) {
+          grade = "B";
+          keterangan = "Baik";
+          warna = "blue";
+        } else if (nilai >= 70) {
+          grade = "C";
+          keterangan = "Cukup";
+          warna = "orange";
+        } else if (nilai >= 60) {
+          grade = "D";
+          keterangan = "Kurang";
+          warna = "red";
+        } else {
+          grade = "E";
+          keterangan = "Sangat Kurang";
+          warna = "darkred";
+        }
+
+        document.getElementById(
+          "output2"
+        ).innerHTML = `Nilai: <strong>${nilai}</strong><br>
+                 Grade: <strong style="color: ${warna}; font-size: 24px;">${grade}</strong><br>
+                 Keterangan: <strong style="color: ${warna};">${keterangan}</strong>`;
+      }
+
+      // ========================================
+      // SCRIPT UNTUK DEMO 3: PERULANGAN
+      // ========================================
+
+      function buatTabelPerkalian() {
+        const angka = parseInt(document.getElementById("angkaPerkalian").value);
+        let html = `<strong>Tabel Perkalian ${angka}:</strong><br><br>`;
+
+        // Loop dari 1 sampai 10
+        for (let i = 1; i <= 10; i++) {
+          const hasil = angka * i;
+          html += `${angka} × ${i} = <strong>${hasil}</strong><br>`;
+        }
+
+        document.getElementById("output3").innerHTML = html;
+      }
+
+      // ========================================
+      // SCRIPT UNTUK DEMO 4: ARRAY
+      // ========================================
+
+      // Array global untuk menyimpan daftar buah
+      let daftarBuahArray = ["Apel", "Jeruk", "Mangga", "Pisang"];
+
+      // Function untuk render (menampilkan) array ke HTML
+      function renderDaftarBuah() {
+        let html = "<ul>";
+
+        // Loop array dan buat list item
+        daftarBuahArray.forEach((buah, index) => {
+          html += `<li>${index + 1}. ${buah}</li>`;
+        });
+
+        html += "</ul>";
+        html += `<br><strong>Total: ${daftarBuahArray.length} buah</strong>`;
+
+        document.getElementById("daftarBuah").innerHTML = html;
+      }
+
+      function tambahBuah() {
+        const buahBaru = document.getElementById("buahBaru").value;
+
+        // Validasi input tidak kosong
+        if (buahBaru.trim() === "") {
+          alert("Masukkan nama buah!");
+          return;
+        }
+
+        // Tambah ke array dengan push
+        daftarBuahArray.push(buahBaru);
+
+        // Reset input
+        document.getElementById("buahBaru").value = "";
+
+        // Render ulang list
+        renderDaftarBuah();
+      }
+
+      function hapusBuahTerakhir() {
+        // Hapus element terakhir dengan pop
+        if (daftarBuahArray.length > 0) {
+          daftarBuahArray.pop();
+          renderDaftarBuah();
+        } else {
+          alert("Daftar buah sudah kosong!");
+        }
+      }
+
+      function urutkanBuah() {
+        // Sort array secara alfabetis
+        daftarBuahArray.sort();
+        renderDaftarBuah();
+      }
+
+      // Render pertama kali saat halaman load
+      renderDaftarBuah();
+
+      // ========================================
+      // SCRIPT UNTUK DEMO 5: OBJECT
+      // ========================================
+
+      // Array of objects untuk menyimpan data mahasiswa
+      let daftarMahasiswaArray = [
+        { nama: "Andi", nim: "001", nilai: 85 },
+        { nama: "Budi", nim: "002", nilai: 90 },
+      ];
+
+      function renderDaftarMahasiswa() {
+        let html = "";
+
+        // Loop array of objects
+        daftarMahasiswaArray.forEach((mhs, index) => {
+          // Tentukan grade berdasarkan nilai
+          let grade = mhs.nilai >= 80 ? "A" : mhs.nilai >= 70 ? "B" : "C";
+
+          html += `
+                    <div class="list-item">
+                        <div>
+                            <strong>${index + 1}. ${mhs.nama}</strong> (${
+            mhs.nim
+          })<br>
+                            Nilai: ${
+                              mhs.nilai
+                            } | Grade: <strong>${grade}</strong>
+                        </div>
+                        <button onclick="hapusMahasiswa(${index})">Hapus</button>
+                    </div>
+                `;
+        });
+
+        document.getElementById("daftarMahasiswa").innerHTML = html;
+      }
+
+      function tambahMahasiswa() {
+        const nama = document.getElementById("namaMhs").value;
+        const nim = document.getElementById("nimMhs").value;
+        const nilai = parseInt(document.getElementById("nilaiMhs").value);
+
+        // Validasi
+        if (!nama || !nim || !nilai) {
+          alert("Lengkapi semua field!");
+          return;
+        }
+
+        // Buat object baru
+        const mahasiswaBaru = {
+          nama: nama,
+          nim: nim,
+          nilai: nilai,
+        };
+
+        // Tambah ke array
+        daftarMahasiswaArray.push(mahasiswaBaru);
+
+        // Reset form
+        document.getElementById("namaMhs").value = "";
+        document.getElementById("nimMhs").value = "";
+        document.getElementById("nilaiMhs").value = "";
+
+        // Render ulang
+        renderDaftarMahasiswa();
+      }
+
+      function hapusMahasiswa(index) {
+        // Hapus element berdasarkan index
+        daftarMahasiswaArray.splice(index, 1);
+        renderDaftarMahasiswa();
+      }
+
+      // Render pertama kali
+      renderDaftarMahasiswa();
+
+      // ========================================
+      // SCRIPT UNTUK DEMO 6: FUNCTION
+      // ========================================
+
+      function hitungLuasPersegiPanjang() {
+        const panjang = parseFloat(document.getElementById("panjang").value);
+        const lebar = parseFloat(document.getElementById("lebar").value);
+
+        // Function untuk hitung luas
+        function luasPersegiPanjang(p, l) {
+          return p * l;
+        }
+
+        const luas = luasPersegiPanjang(panjang, lebar);
+
+        document.getElementById(
+          "output6"
+        ).innerHTML = `<strong>Luas Persegi Panjang:</strong><br>
+                 Panjang: ${panjang} cm<br>
+                 Lebar: ${lebar} cm<br>
+                 Luas: <strong>${luas} cm²</strong>`;
+      }
+
+      function hitungLuasLingkaran() {
+        const r = parseFloat(document.getElementById("jariJari").value);
+
+        // Arrow function untuk hitung luas
+        const luasLingkaran = (jariJari) => {
+          const pi = 3.14159;
+          return pi * jariJari * jariJari;
+        };
+
+        const luas = luasLingkaran(r);
+
+        document.getElementById(
+          "output6"
+        ).innerHTML = `<strong>Luas Lingkaran:</strong><br>
+                 Jari-jari: ${r} cm<br>
+                 Luas: <strong>${luas.toFixed(2)} cm²</strong>`;
+      }
+
+      // ========================================
+      // SCRIPT UNTUK DEMO 7: TODO LIST
+      // ========================================
+
+      let todoListArray = [];
+
+      function renderTodoList() {
+        let html = "";
+
+        if (todoListArray.length === 0) {
+          html =
+            '<p style="color: gray;">Tidak ada todo. Tambahkan todo baru!</p>';
+        } else {
+          todoListArray.forEach((todo, index) => {
+            html += `
+                        <div class="list-item ${
+                          todo.selesai ? "completed" : ""
+                        }">
+                            <div>
+                                <input type="checkbox" 
+                                       ${todo.selesai ? "checked" : ""}
+                                       onchange="toggleTodo(${index})">
+                                <span onclick="toggleTodo(${index})" style="cursor: pointer;">
+                                    ${todo.text}
+                                </span>
+                            </div>
+                            <button onclick="hapusTodo(${index})">Hapus</button>
+                        </div>
+                    `;
+          });
+        }
+
+        document.getElementById("todoList").innerHTML = html;
+      }
+
+      function tambahTodo() {
+        const text = document.getElementById("todoInput").value;
+
+        if (text.trim() === "") {
+          alert("Masukkan todo!");
+          return;
+        }
+
+        // Buat object todo baru
+        const todoNew = {
+          text: text,
+          selesai: false,
+        };
+
+        todoListArray.push(todoNew);
+        document.getElementById("todoInput").value = "";
+        renderTodoList();
+      }
+
+      function toggleTodo(index) {
+        // Toggle status selesai
+        todoListArray[index].selesai = !todoListArray[index].selesai;
+        renderTodoList();
+      }
+
+      function hapusTodo(index) {
+        todoListArray.splice(index, 1);
+        renderTodoList();
+      }
+
+      // Render pertama kali
+      renderTodoList();
+
+      // ========================================
+      // SCRIPT UNTUK DEMO 8: EVENT HANDLING
+      // ========================================
+
+      function ubahWarna(element, warna) {
+        // Ubah background color element
+        element.style.backgroundColor = warna;
+
+        // Ubah text
+        if (warna === "#ff6600") {
+          element.textContent = "Sedang Hover!";
+        } else {
+          element.textContent = "Hover & Klik Saya!";
+        }
+      }
+
+      let clickCount = 0;
+
+      function tampilkanPesan() {
+        clickCount++;
+
+        const pesan = [
+          "🎉 Tombol diklik!",
+          "👍 Bagus, coba lagi!",
+          "⭐ Keren!",
+          "🚀 Hebat!",
+          "💯 Sempurna!",
+        ];
+
+        // Pilih pesan random
+        const randomPesan = pesan[Math.floor(Math.random() * pesan.length)];
+
+        document.getElementById("output8").innerHTML = `${randomPesan}<br>
+                 <strong>Total klik: ${clickCount} kali</strong><br>
+                 <small>Waktu: ${new Date().toLocaleTimeString()}</small>`;
+      }
+    </script>
+  </body>
+</html>
